@@ -27,8 +27,4 @@ app.use(cookieParser())
 app.use('/api', publicRoutes)
 app.use('/api', autenticado, privateRoutes)
 
-app.get('/', (req,res)=> {
-    res.send('hello world')
-})
-
 module.exports = app
