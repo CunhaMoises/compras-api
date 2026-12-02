@@ -32,7 +32,7 @@ async function validate_code (req, res) {
         res.cookie('token', token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'none',
+            sameSite: 'lax',
             maxAge: 120 * 60 * 1000,
         });
         return res.status(200).json({message:"codigo valido, usuario cadastrado"})
@@ -172,9 +172,27 @@ async function finish_car (req, res) {
     }
 }
 
-async function find_car (req, res) {
+async function find_car_active (req, res) {
     try {
-        const carrinho = await comprasService.find_car(req.usuario_id)
+        const carrinho = await comprasService.find_car_active(req.usuario_id)
+        return res.status(200).json(carrinho)
+
+    } catch (error) {
+        if (error.statusCode) {
+            return res.status(error.statusCode).json({
+                erro: error.message
+            });
+        }
+
+        return res.status(500).json({
+            erro: "Erro interno do servidor"
+        });
+    }
+}
+
+async function find_car_completed (req, res) {
+    try {
+        const carrinho = await comprasService.find_completed_car(req.usuario_id, req.params.id)
         return res.status(200).json(carrinho)
 
     } catch (error) {
@@ -255,7 +273,8 @@ module.exports = {
     create_items,
     remove_items,
     finish_car,
-    find_car,
+    find_car_active,
+    find_car_completed,
     list_car,
     list_items,
     clear_car,
