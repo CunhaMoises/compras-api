@@ -99,8 +99,18 @@ async function finish_car (usuario_id) {
 
 }
 
-async function find_car (usuario_id) {
+async function find_car_active (usuario_id) {
     let carrinho = await carrinhos_model.find_carrinho_ativo(usuario_id)
+
+    if (!carrinho) {
+        throw new AppError ('Carrinho não encontrado', 404)
+    }
+
+    return carrinho
+}
+
+async function find_completed_car (usuario_id, carrinho_id) {
+    let carrinho = await carrinhos_model.find_carrinho_finalizado(usuario_id,carrinho_id)
 
     if (!carrinho) {
         throw new AppError ('Carrinho não encontrado', 404)
@@ -153,7 +163,8 @@ module.exports = {
     create_items,
     remove_items,
     finish_car,
-    find_car,
+    find_car_active,
+    find_completed_car,
     list_car,
     list_items,
     clear_car,

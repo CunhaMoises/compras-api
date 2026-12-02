@@ -10,7 +10,8 @@ router.delete('/carrinho/item/:id', comprasController.remove_items)
 
 //carrinho
 router.get('/carrinho',comprasController.list_car)
-router.get('/carrinho/ativo',comprasController.find_car)
+router.get('/carrinho/ativo',comprasController.find_car_active)
+router.get('/carrinho/finalizado/:id',comprasController.find_car_completed)
 router.delete('/carrinho/limpar', comprasController.clear_car)
 router.delete('/carrinho/:id', comprasController.remove_car)
 router.patch('/carrinho/finalizar', comprasController.finish_car)
