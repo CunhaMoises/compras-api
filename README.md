@@ -145,14 +145,12 @@ Rotas privadas:
 
 | Método | Endpoint | Descrição |
 
-ITEM
 | POST | /carrinho/item | Criar item |
 
 | GET | /carrinho/item/:id | listar itens |
 
 | DELETE | /carrinho/item/:id | Remover item |
 
-CARRINHO
 | GET | /carrinho | listar carrinhos |
 
 | GET | /carrinho/ativo | Procura carrinho ativo|
