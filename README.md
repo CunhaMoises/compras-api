@@ -129,14 +129,16 @@ http://localhost:8080
 
 ## 📡 Endpoints
 
-[Documente aqui as rotas disponíveis na API.]
 Rotas públicas:
 
 | Método | Endpoint | Descrição |
 
 | POST | /cadastro | Cadastrar usuário |
+
 | POST | /cadastro/codigo | codigo de verificação |
+
 | POST | /cadastro/codigo/reenviar |Reenviar o código |
+
 | POST | /login | Autenticar usuário |
 
 Rotas privadas:
@@ -145,14 +147,20 @@ Rotas privadas:
 
 ITEM
 | POST | /carrinho/item | Criar item |
+
 | GET | /carrinho/item/:id | listar itens |
+
 | DELETE | /carrinho/item/:id | Remover item |
 
 CARRINHO
 | GET | /carrinho | listar carrinhos |
+
 | GET | /carrinho/ativo | Procura carrinho ativo|
+
 | GET | /carrinho/finalizado | Procurar carrinho finalizado |
+
 | DELETE | /carrinho/:id | Remover carrinho |
+
 | PATCH | /carrinho/finalizar | Finalizar carrinho |
 
 
