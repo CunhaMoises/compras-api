@@ -4,7 +4,7 @@ API REST desenvolvida com **Node.js**, **Express**, **PostgreSQL** e **Prisma OR
 
 ## 📌 Sobre o projeto
 
-O Compras é uma aplicação que permite aos usuários organizar suas compras, controlar os produtos adicionados ao carrinho e acompanhar o valor total antes de finalizar uma compra.
+O Calcula compras é uma aplicação que permite aos usuários organizar suas compras, controlar os produtos adicionados ao carrinho e acompanhar o valor total antes de finalizar uma compra.
 
 A API é responsável pelo processamento das requisições, gerenciamento das informações e comunicação com o banco de dados.
 
