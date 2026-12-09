@@ -12,13 +12,10 @@ const app = express ();
 
 app.use(express.json())
 
-const dominios = [
-    process.env.FRONT_END,
-    process.env.FRONT_END2
-]
+
 
 app.use(cors({
-    origin: dominios,
+    origin: process.env.FRONT_END,
     credentials: true
 }))
 
@@ -26,5 +23,11 @@ app.use(cookieParser())
 
 app.use('/api', publicRoutes)
 app.use('/api', autenticado, privateRoutes)
+
+app.get('/', (req, res) => {
+    res.status(200).json({
+        message: 'Compras API está funcionando!'
+    });
+});
 
 module.exports = app
