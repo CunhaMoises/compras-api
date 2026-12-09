@@ -226,25 +226,6 @@ async function list_car (req, res) {
     }
 }
 
-async function clear_car (req, res) {
-    try {
-        const carrinho = await comprasService.clear_car(req.usuario_id)
-        return res.status(200).json(carrinho)
-
-    }catch (error) {
-
-        if (error.statusCode) {
-            return res.status(error.statusCode).json({
-                erro: error.message
-            });
-        }
-
-        return res.status(500).json({
-            erro: "Erro interno do servidor"
-        });
-    }
-}
-
 async function remove_car (req, res) {
     try {
         const carrinho_id = req.params.id
@@ -277,6 +258,5 @@ module.exports = {
     find_car_completed,
     list_car,
     list_items,
-    clear_car,
     remove_car
 }

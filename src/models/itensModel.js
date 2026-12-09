@@ -33,18 +33,9 @@ async function remove_item (item_id){
         }
     })
 }
-// remove todos os itens do carrinho
-async function clear_car (id) {
-    return await prisma.itens_carrinho.deleteMany ({
-        where: {
-            carrinho_id : id
-        }
-    })
-}
 
 module.exports = {
     create_items,
     find_item,
     remove_item,
-    clear_car
 }
