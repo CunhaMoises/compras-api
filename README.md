@@ -73,7 +73,7 @@ package.json
 ### 1. Clone o repositório
 
 ```bash
-git clone [URL_DO_REPOSITORIO]
+git clone https://github.com/CunhaMoises/compras-api
 ```
 
 ### 2. Entre na pasta do projeto
@@ -129,7 +129,6 @@ http://localhost:8080
 
 ## 📡 Endpoints
 
-[Documente aqui as rotas disponíveis na API.]
 Rotas públicas:
 
 | Método | Endpoint | Descrição |
@@ -168,7 +167,7 @@ Principais entidades:
 
 ## 🌐 Deploy
 
-- **API:** https://api.calculacompras.com.br
+- **API:** https://compras-api-31i6.onrender.com/
 - **Frontend:** https://www.calculacompras.com.br
 - **Repositório:** https://github.com/CunhaMoises/compras-api
 
