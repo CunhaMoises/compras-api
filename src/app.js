@@ -26,7 +26,12 @@ app.use('/api', autenticado, privateRoutes)
 
 app.get('/', (req, res) => {
     res.status(200).json({
-        message: 'Compras API está funcionando!'
+        
+        "name": "Compras API",
+        "description": "API RESTful para gerenciamento de compras e itens.",
+        "status": "online",
+        "documentation": "https://github.com/CunhaMoises/compras-api"
+        
     });
 });
 
